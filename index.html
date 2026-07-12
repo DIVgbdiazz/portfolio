@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriel Dias | Estudante & Programador</title>
+    
+    <!-- Google Fonts: Inter para o texto e Fira Code para o Terminal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Paleta personalizada de Marrons Terrosos e Neve
+                        brown: {
+                            50: '#fdfbf7',   // Warm Snow / Neve Suave
+                            100: '#f8f4eb',
+                            200: '#ebdcc5',
+                            300: '#dabf9d',
+                            400: '#c59d75',
+                            500: '#b17e53',
+                            600: '#9b643f',
+                            700: '#7f4e30',
+                            800: '#54321e',   // Marrom Café
+                            900: '#341d11',   // Marrom Chocolate Escuro
+                            950: '#1e0f09',   // Marrom Profundo Obsidian
+                        },
+                        snow: {
+                            DEFAULT: '#faf9f6', // Branco Neve Puro
+                            soft: '#f0ede6',    // Neve Acetinado
+                            dim: '#d2cac0',     // Neve Sombreado
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #1e0f09; /* Fallback marrom profundo */
+            color: #faf9f6; /* Fallback neve */
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar no estilo marrom e neve */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e0f09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #54321e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7f4e30;
+        }
+
+        /* Efeito de brilho de neve */
+        .snow-glow {
+            text-shadow: 0 0 10px rgba(250, 249, 246, 0.4);
+        }
+        .brown-glow {
+            box-shadow: 0 10px 30px -10px rgba(127, 78, 48, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-brown-950 via-brown-900 to-brown-950 text-snow min-h-screen selection:bg-brown-600 selection:text-snow">
+
+    <!-- Toast de Notificação do Sistema -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-40 bg-brown-950/70 backdrop-blur-md border-b border-brown-800/50 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+    <!-- Ícone do Terminal -->
+    <div class="p-2 bg-brown-800 text-snow rounded-xl group-hover:bg-brown-700 transition duration-300">
+        <i data-lucide="terminal" class="w-5 h-5 text-brown-300 group-hover:text-snow"></i>
+    </div>
+    
+    <!-- Textos Empilhados (Nome + Telefone) -->
+    <div class="flex flex-col justify-center">
+        <span class="font-bold text-lg tracking-tight hover:text-brown-200 transition-colors leading-none mb-1">Gabriel<span class="text-brown-400">.dias</span></span>
+        <span class="text-[11px] text-brown-400 group-hover:text-brown-300 transition-colors leading-none tracking-wide">(75) 99112-9516</span>
+    </div>
+</a>
+
+            <!-- Menu de Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <a href="#inicio" class="text-snow-dim hover:text-snow transition-colors">Início</a>
+                <a href="#sobre" class="text-snow-dim hover:text-snow transition-colors">Quem Sou</a>
+                <a href="#estudos" class="text-snow-dim hover:text-snow transition-colors">Estudos</a>
+                <a href="#terminal-section" class="text-snow-dim hover:text-snow transition-colors">Console</a>
+                <a href="#guestbook" class="text-snow-dim hover:text-snow transition-colors">Deixe uma Mensagem</a>
+                <a href="#contato" class="px-4 py-2 bg-brown-800 hover:bg-brown-700 border border-brown-700 rounded-xl text-xs transition duration-300 text-snow shadow-lg">Fale Comigo</a>
+            </nav>
+
+            <!-- Botão Menu Mobile -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-snow-dim hover:text-snow focus:outline-none">
+                <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Container -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brown-950/95 border-b border-brown-900 px-4 pt-2 pb-4 space-y-2">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2 text-snow-dim hover:text-snow text-sm">Início</a>
+            <a href="#sobre" onclick="toggleMobileMenu()" class="block py-2 text-snow-dim hover:text-snow text-sm">Quem Sou</a>
+            <a href="#estudos" onclick="toggleMobileMenu()" class="block py-2 text-snow-dim hover:text-snow text-sm">Estudos</a>
+            <a href="#terminal-section" onclick="toggleMobileMenu()" class="block py-2 text-snow-dim hover:text-snow text-sm">Console</a>
+            <a href="#guestbook" onclick="toggleMobileMenu()" class="block py-2 text-snow-dim hover:text-snow text-sm">Deixe uma Mensagem</a>
+            <a href="#contato" onclick="toggleMobileMenu()" class="block py-2 text-brown-300 hover:text-snow text-sm font-bold">Fale Comigo</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative overflow-hidden pt-20 pb-16 lg:pt-32 lg:pb-24">
+        <!-- Detalhes de Luz de Fundo Artísticos -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] rounded-full bg-brown-700/10 blur-[100px] pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute top-10 right-10 w-72 h-72 rounded-full bg-brown-500/5 blur-[80px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Textos Principais -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-brown-900/60 border border-brown-800 rounded-full text-xs text-brown-300 font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        insta: gbdiazz__
+                    </div>
+                    
+                    <div class="flex items-center justify-center lg:justify-start gap-6 sm:gap-8 mt-4 mb-2">
+    
+    <!-- Todo o bloco de texto -->
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-snow text-left">
+        Eai, eu sou <br class="hidden sm:block">
+        <span class="bg-gradient-to-r from-brown-200 via-snow to-brown-400 bg-clip-text text-transparent snow-glow">Gabriel Dias</span>
+    </h1>
+    
+    <!-- Contêiner da Foto com Efeito de Luz (Glow) -->
+    <div class="relative w-24 h-24 sm:w-32 sm:h-32 shrink-0 group">
+        
+        <!-- Camada de Luz (Degradê Desfocado) -->
+        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-brown-400 via-brown-500 to-brown-700 blur-lg opacity-60 group-hover:opacity-100 group-hover:blur-xl transition-all duration-500"></div>
+        
+        <!-- Sua Foto de Perfil -->
+        <img src="perfil.png" 
+                alt="Foto de Gabriel Dias" 
+                class="relative w-full h-full rounded-full object-cover z-10 group-hover:scale-105 transition-transform duration-500">
+                
+    </div>
+            
+</div>
+                    <p class="text-lg text-snow-dim max-w-2xl mx-auto lg:mx-0">
+                        Tenho <span class="text-snow font-bold">15 anos</span>, sou estudante do <span class="text-snow font-bold">Ensino Médio</span> e viciado pelo universo do desenvolvimento de software.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#sobre" class="w-full sm:w-auto px-6 py-3 bg-brown-700 hover:bg-brown-600 border border-brown-600 rounded-xl font-bold transition duration-300 text-snow text-center flex items-center justify-center gap-2 brown-glow">
+                            Enteder mais <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#terminal-section" class="w-full sm:w-auto px-6 py-3 bg-brown-900/80 hover:bg-brown-800 border border-brown-800 rounded-xl font-semibold transition duration-300 text-snow-dim hover:text-snow text-center flex items-center justify-center gap-2">
+                            <i data-lucide="play" class="w-4 h-4 text-brown-400"></i> iniciar um Console Interativo
+                        </a>
+                    </div>
+
+                    <!-- Tags Rápidas -->
+                    <div class="pt-6 flex flex-wrap justify-center lg:justify-start gap-4 text-xs text-snow-dim">
+                        <div class="flex items-center gap-1 bg-brown-900/40 border border-brown-900 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-brown-400"></i> Ensino Médio 
+                        </div>
+                        <div class="flex items-center gap-1 bg-brown-900/40 border border-brown-900 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="code" class="w-3.5 h-3.5 text-brown-400"></i> HTML, CSS, JS & Python
+                        </div>
+                        <div class="flex items-center gap-1 bg-brown-900/40 border border-brown-900 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="hourglass" class="w-3.5 h-3.5 text-brown-400"></i> 2 anos de foco
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustração Visual de Programador -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[340px] aspect-square rounded-2xl bg-gradient-to-tr from-brown-800 to-brown-900 p-1 border border-brown-700/50 shadow-2xl overflow-hidden group">
+                        
+                        <!-- Mini Grid Decorativo de Fundo -->
+                        <div class="absolute inset-0 bg-[radial-gradient(#54321e_1px,transparent_1px)] [background-size:16px_16px] opacity-35"></div>
+
+                        <!-- Badge decorativo -->
+                        <div class="absolute top-4 right-4 bg-brown-950/80 backdrop-blur border border-brown-800 rounded-xl p-2.5 text-center flex flex-col items-center shadow-lg z-10">
+                            <span class="text-2xl font-bold text-snow">15</span>
+                            <span class="text-[9px] uppercase tracking-wider text-brown-400 font-bold">Anos de Idade</span>
+                        </div>
+
+                        <!-- Card Central Interno -->
+                        <div class="relative w-full h-full bg-brown-950/90 rounded-xl p-5 flex flex-col justify-between overflow-hidden">
+                            <!-- Header de Janela de Código -->
+                            <div class="flex items-center justify-between border-b border-brown-900 pb-3">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                </div>
+                                <span class="text-[10px] font-mono text-brown-500">gabriel.json</span>
+                            </div>
+
+                            <!-- Linhas de Código Fake de Apresentação -->
+                            <div class="font-mono text-xs text-left space-y-2 mt-4 text-brown-300">
+                                <p><span class="text-brown-500">{</span></p>
+                                <p class="pl-4">"<span class="text-brown-400">nome</span>": "<span class="text-snow">Gabriel Dias</span>",</p>
+                                <p class="pl-4">"<span class="text-brown-400">idade</span>": <span class="text-snow">15</span>,</p>
+                                <p class="pl-4">"<span class="text-brown-400">estudante</span>": <span class="text-emerald-400">true</span>,</p>
+                                <p class="pl-4">"<span class="text-brown-400">foco</span>": <span class="text-brown-200">["médio", "dev"]</span>,</p>
+                                <p class="pl-4">"<span class="text-brown-400">local</span>": "<span class="text-snow">Bahia, fsa</span>"</p>
+                                <p><span class="text-brown-500">}</span></p>
+                            </div>
+
+                            <!-- Gráfico de Progresso Pequeno Decorativo -->
+                            <div class="mt-4 pt-3 border-t border-brown-900 flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <div class="p-1 bg-brown-800 rounded-lg text-brown-300">
+                                        <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                    <div class="text-[10px]">
+                                        <p class="font-bold text-snow">Nível do Desenvolvedor</p>
+                                        <p class="text-brown-400">Evoluindo todo dia</p>
+                                    </div>
+                                </div>
+                                <div class="w-10 h-10 rounded-full border-4 border-brown-800 border-t-brown-400 flex items-center justify-center text-[10px] font-bold text-snow">
+                                    85%
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-16 border-t border-brown-900/60 bg-brown-950/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-snow tracking-tight">Quem é Gabriel Dias?</h2>
+                <div class="w-12 h-1 bg-brown-500 mx-auto mt-2 rounded-full"></div>
+                <p class="text-sm text-snow-dim mt-4">Entenda como divido meu dia entre o Ensino Médio e o estudo de programação.</p>
+            </div>
+
+            <!-- Grid de Características -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: O Estudante de Ensino Médio -->
+                <div class="bg-brown-900/40 border border-brown-800/80 rounded-2xl p-6 hover:translate-y-[-4px] transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-brown-800 flex items-center justify-center text-brown-300 mb-4">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snow mb-2">Ensino Médio</h3>
+                        <p class="text-xs text-snow-dim leading-relaxed">
+                            Atualmente cursando o Ensino Médio. Foco em construir uma base nas matérias, exercitando o raciocínio e interpretação.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-brown-950 text-[10px] text-brown-400 font-bold uppercase tracking-wider">
+                        Foco: Matemática & Lógica
+                    </div>
+                </div>
+
+                <!-- Card 2: O Aluno de Tecnologia -->
+                <div class="bg-brown-900/40 border border-brown-800/80 rounded-2xl p-6 hover:translate-y-[-4px] transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-brown-800 flex items-center justify-center text-brown-300 mb-4">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snow mb-2">Programação</h3>
+                        <p class="text-xs text-snow-dim leading-relaxed">
+                            Estudo de forma autonôma e por cursos guiados. Criando códigos limpos, entendendo estruturas de dados e arquitetura web moderna com foco em resolver problemas do cotidiano.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-brown-950 text-[10px] text-brown-400 font-bold uppercase tracking-wider">
+                        Estudos: Frontend & Backend
+                    </div>
+                </div>
+
+                <!-- Card 3: Visão de Futuro -->
+                <div class="bg-brown-900/40 border border-brown-800/80 rounded-2xl p-6 hover:translate-y-[-4px] transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-brown-800 flex items-center justify-center text-brown-300 mb-4">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-snow mb-2">Próximos Passos</h3>
+                        <p class="text-xs text-snow-dim leading-relaxed">
+                            Desejo atuar no desenvolvimento profissional, criar aplicações inteligentes e contribuir para comunidades open-source, de modo a transformar a tecnologia ao meu redor.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-brown-950 text-[10px] text-brown-400 font-bold uppercase tracking-wider">
+                        Alvo: Projetos Open-Source
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills and Academics Section -->
+    <section id="estudos" class="py-16 border-t border-brown-900/40 bg-brown-950/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Coluna Escolar / Ensino Médio -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex items-center gap-2">
+                        <div class="p-2 bg-brown-800 text-snow rounded-xl">
+                            <i data-lucide="award" class="w-5 h-5 text-brown-300"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-snow">Estudos & Matérias Chave</h2>
+                    </div>
+                    <p class="text-sm text-snow-dim">
+                        Minhas conquistas e áreas de maior afinidade acadêmica dentro da escola tradicional que me apoiam na programação:
+                    </p>
+
+                    <!-- Lista de Acadêmicos -->
+                    <div class="space-y-4">
+                        <!-- Item 1 -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-snow">Matemática & Álgebra</span>
+                                <span class="text-brown-400">Afinidade: Alta</span>
+                            </div>
+                            <div class="w-full bg-brown-950 rounded-full h-2 border border-brown-900">
+                                <div class="bg-brown-500 h-2 rounded-full w-[90%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-snow">Física & Mecânica</span>
+                                <span class="text-brown-400">Afinidade: Alta</span>
+                            </div>
+                            <div class="w-full bg-brown-950 rounded-full h-2 border border-brown-900">
+                                <div class="bg-brown-500 h-2 rounded-full w-[85%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-snow">Língua Inglesa (Leitura Técnica)</span>
+                                <span class="text-brown-400">Afinidade: Ótima</span>
+                            </div>
+                            <div class="w-full bg-brown-950 rounded-full h-2 border border-brown-900">
+                                <div class="bg-brown-500 h-2 rounded-full w-[80%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Programação / Tecnologia -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex items-center gap-2">
+                        <div class="p-2 bg-brown-800 text-snow rounded-xl">
+                            <i data-lucide="cpu" class="w-5 h-5 text-brown-300"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-snow">Stack de Programação</h2>
+                    </div>
+                    <p class="text-sm text-snow-dim">
+                        Tecnologias que estudo diariamente e aplico em pequenos experimentos ou projetos pessoais:
+                    </p>
+
+                    <!-- Lista de Tecnologias -->
+                    <div class="space-y-4">
+                        <!-- HTML & CSS -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-snow">HTML5 & CSS3 (Tailwind CSS)</span>
+                                <span class="text-brown-400">Nível: Intermediário / Avançado</span>
+                            </div>
+                            <div class="w-full bg-brown-950 rounded-full h-2 border border-brown-900">
+                                <div class="bg-brown-400 h-2 rounded-full w-[88%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- JavaScript -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-snow">JavaScript (ES6+)</span>
+                                <span class="text-brown-400">Nível: Intermediário</span>
+                            </div>
+                            <div class="w-full bg-brown-950 rounded-full h-2 border border-brown-900">
+                                <div class="bg-brown-400 h-2 rounded-full w-[70%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Python -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-snow">Python (Lógica e Automação)</span>
+                                <span class="text-brown-400">Nível: Iniciante / Intermediário</span>
+                            </div>
+                            <div class="w-full bg-brown-950 rounded-full h-2 border border-brown-900">
+                                <div class="bg-brown-400 h-2 rounded-full w-[60%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Code Console Section -->
+    <section id="terminal-section" class="py-16 border-t border-brown-900/40">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <div class="inline-flex p-1.5 bg-brown-900 text-brown-400 rounded-xl mb-3">
+                    <i data-lucide="terminal" class="w-5 h-5"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-snow">Terminal do Gabriel</h2>
+                <p class="text-sm text-snow-dim mt-2">Clique nos comandos rápidos ou digite na linha de comando para descobrir segredos e fatos extras sobre mim.</p>
+            </div>
+
+            <!-- O Terminal Emulado -->
+            <div class="bg-brown-950 border border-brown-800 rounded-2xl overflow-hidden shadow-2xl font-mono text-xs text-left">
+                <!-- Barra superior de janela -->
+                <div class="bg-brown-900/60 border-b border-brown-900 px-4 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                    </div>
+                    <span class="text-[10px] text-brown-400 font-bold">gabriel-terminal v1.5.0</span>
+                    <button onclick="clearTerminal()" class="text-brown-500 hover:text-snow transition-colors" title="Limpar console">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Histórico e Input de comandos -->
+                <div class="p-4 sm:p-6 min-h-[250px] max-h-[350px] overflow-y-auto space-y-3" id="terminal-output">
+                    <!-- Mensagem de Boas-vindas -->
+                    <div class="text-brown-400">
+                        <p class="text-snow font-bold">Terminal Interativo iniciado com sucesso.</p>
+                        <p class="text-[11px] mt-1">Digite um comando abaixo ou use os atalhos rápidos para interagir.</p>
+                    </div>
+                </div>
+
+                <!-- Painel de Atalhos Rápidos para cliques de mouse/touch -->
+                <div class="px-4 py-2 bg-brown-900/20 border-t border-brown-900 flex flex-wrap gap-2">
+                    <span class="text-[9px] text-brown-400 uppercase tracking-wider self-center mr-1">Rápidos:</span>
+                    <button onclick="executeTerminalCommand('sobre')" class="px-2 py-1 bg-brown-900 hover:bg-brown-800 rounded-md border border-brown-800 text-snow text-[11px] transition">sobre</button>
+                    <button onclick="executeTerminalCommand('skills')" class="px-2 py-1 bg-brown-900 hover:bg-brown-800 rounded-md border border-brown-800 text-snow text-[11px] transition">skills</button>
+                    <button onclick="executeTerminalCommand('setup')" class="px-2 py-1 bg-brown-900 hover:bg-brown-800 rounded-md border border-brown-800 text-snow text-[11px] transition">setup</button>
+                    <button onclick="executeTerminalCommand('hobby')" class="px-2 py-1 bg-brown-900 hover:bg-brown-800 rounded-md border border-brown-800 text-snow text-[11px] transition">hobby</button>
+                    <button onclick="executeTerminalCommand('clear')" class="px-2 py-1 bg-brown-900 hover:bg-brown-800 rounded-md border border-brown-800 text-snow text-[11px] transition">clear</button>
+                </div>
+
+                <!-- Linha de Input real para digitação -->
+                <form id="terminal-form" onsubmit="handleTerminalSubmit(event)" class="flex items-center px-4 py-3 border-t border-brown-900 bg-brown-950">
+                    <span class="text-emerald-500 font-bold mr-2">guest@gabriel:~$</span>
+                    <input type="text" id="terminal-input" placeholder="Digite 'help' ou escolha um comando acima..." class="flex-1 bg-transparent border-none outline-none text-snow font-mono text-xs focus:ring-0">
+                    <button type="submit" class="p-1 text-brown-400 hover:text-snow">
+                        <i data-lucide="corner-down-left" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guestbook Section -->
+    <section id="guestbook" class="py-16 border-t border-brown-900/40 bg-brown-950/20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <div class="inline-flex p-1.5 bg-brown-900 text-brown-400 rounded-xl mb-3">
+                    <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-snow">Deixe seu Recado (Guestbook)</h2>
+                <p class="text-sm text-snow-dim mt-2">Escreva uma mensagem de incentivo, feedback ou apenas diga "Olá!" no mural de recados interativo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Formulário para deixar recado -->
+                <div class="md:col-span-5 bg-brown-900/30 border border-brown-800 p-6 rounded-2xl">
+                    <h3 class="text-sm font-bold text-snow uppercase tracking-wide mb-4 flex items-center gap-2">
+                        <i data-lucide="pen-tool" class="w-4 h-4 text-brown-400"></i> Assinar Livro
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] font-bold text-brown-400 uppercase mb-1 block">Seu Nome / Nickname</label>
+                            <input type="text" id="guest-name" placeholder="Ex: Lucas Dev" class="w-full bg-brown-950/80 border border-brown-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-brown-500 text-snow">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-brown-400 uppercase mb-1 block">Sua Mensagem</label>
+                            <textarea id="guest-msg" placeholder="Escreva algo legal..." class="w-full bg-brown-950/80 border border-brown-800 rounded-xl px-3 py-2 text-xs h-20 resize-none focus:outline-none focus:ring-1 focus:ring-brown-500 text-snow"></textarea>
+                        </div>
+                        <button onclick="addGuestMessage()" class="w-full py-2 bg-brown-700 hover:bg-brown-600 border border-brown-600 text-snow rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i> Publicar Mensagem
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lista de recados postados -->
+                <div class="md:col-span-7 flex flex-col">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-sm font-bold text-snow uppercase tracking-wide flex items-center gap-2">
+                            <i data-lucide="archive" class="w-4 h-4 text-brown-400"></i> Mural de Recados
+                        </h3>
+                        <span id="guest-count" class="text-xs bg-brown-900 px-2.5 py-0.5 rounded-full font-bold">0 mensagens</span>
+                    </div>
+
+                    <!-- Scroll container para os recados -->
+                    <div id="guestbook-list" class="flex-1 max-h-[300px] overflow-y-auto space-y-3 pr-2">
+                        <!-- Mensagens renderizadas dinamicamente aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-16 border-t border-brown-900/40">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brown-900 to-brown-950 border border-brown-800 p-8 rounded-2xl relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(#54321e_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="md:col-span-5 space-y-4">
+                        <h2 class="text-2xl font-bold text-snow">Vamos Conversar?</h2>
+                        <p class="text-xs text-snow-dim leading-relaxed">
+                            Se você tem um projeto, uma dúvida, ou apenas quer trocar uma ideia sobre códigos e estudos, preencha o formulário ao lado. Responderemos o mais rápido possível!
+                        </p>
+                        
+                        <div class="space-y-2 pt-2 text-xs text-snow-dim">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="mail" class="w-4 h-4 text-brown-400"></i>
+                                <span>gabbi2612@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-brown-400"></i>
+                                <span>Bahia, Brasil</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulário de Contato Estilizado -->
+                    <form onsubmit="handleContactSubmit(event)" class="md:col-span-7 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="contact-name" placeholder="Seu nome" required class="w-full bg-brown-950/60 border border-brown-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-brown-500 text-snow">
+                            <input type="email" id="contact-email" placeholder="Seu e-mail" required class="w-full bg-brown-950/60 border border-brown-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-brown-500 text-snow">
+                        </div>
+                        <input type="text" id="contact-subject" placeholder="Assunto" class="w-full bg-brown-950/60 border border-brown-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-brown-500 text-snow">
+                        <textarea id="contact-msg" placeholder="Sua mensagem..." required class="w-full bg-brown-950/60 border border-brown-800 rounded-xl px-3 py-2 text-xs h-24 resize-none focus:outline-none focus:ring-1 focus:ring-brown-500 text-snow"></textarea>
+                        
+                        <button type="submit" class="w-full py-2.5 bg-brown-700 hover:bg-brown-600 border border-brown-600 text-snow rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i> Enviar E-mail
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-brown-900 bg-brown-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-brown-400">
+                &copy; 2026 Gabriel Dias. Todos os direitos reservados.
+            </p>
+            <div class="flex items-center gap-4 text-xs text-brown-400">
+                <span>Construído com HTML5, Tailwind CSS & JS</span>
+                <span class="w-1 h-1 rounded-full bg-brown-700"></span>
+                <span>Foco em Evolução Contínua</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS DE COMPORTAMENTO INTERATIVO -->
+    <script>
+        // System Notification Toast System
+        function showNotification(text, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            // Definição de cores e designs de toast baseado no tema marrom/neve
+            const bgClass = type === 'success' ? 'bg-brown-800 text-snow border-brown-700' : 
+                            type === 'danger' ? 'bg-rose-950/90 text-rose-200 border-rose-900' : 
+                            'bg-brown-900 text-snow-dim border-brown-800';
+
+            toast.className = `${bgClass} p-3.5 rounded-xl border shadow-xl flex items-center justify-between gap-3 transform translate-y-2 opacity-0 transition-all duration-300 pointer-events-auto text-xs`;
+            toast.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="font-medium">${text}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-snow/70 hover:text-snow"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+            
+            // Ativa animação
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Auto dismiss após 4s
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Toggle do Menu Mobile
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // LÓGICA DO TERMINAL DE COMANDO
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalForm = document.getElementById('terminal-form');
+        const terminalInput = document.getElementById('terminal-input');
+
+        // Banco de respostas do Terminal
+        const terminalDatabase = {
+            help: `Lista de comandos disponíveis:<br>
+                    - <span class="text-snow font-bold">sobre</span>: Detalhes extras sobre Gabriel.<br>
+                    - <span class="text-snow font-bold">skills</span>: Lista de aprendizado técnico.<br>
+                    - <span class="text-snow font-bold">setup</span>: Tecnologia e ferramentas que utilizo.<br>
+                    - <span class="text-snow font-bold">hobby</span>: O que faço quando não estou codando.<br>
+                    - <span class="text-snow font-bold">clear</span>: Limpa o terminal.`,
+            sobre: `Me chamo Gabriel Dias, atualmente tenho 15 anos e moro em Feira De Santana BA. Pratico esportes e gosto muito de programar, quero levar isso como profissão para o restante da vida..`,
+            skills: `Conhecimentos Técnicos Atuais:<br>
+                     - <span class="text-brown-300">Front-End</span>: HTML5, CSS3, Tailwind CSS (Design Responsivo), Javascript ES6 básico.<br>
+                     - <span class="text-brown-300">Back-End / Logica</span>: Python estruturado, manipuladores de arquivos JSON, loops e funções.<br>
+                     - <span class="text-brown-300">Ambiente</span>: VS Code, Git e GitHub.`,
+            setup: `Setup Atual de Estudos:<br>
+                    - Computador dedicado a estudos de desenvolvimento.<br>
+                    - Sistema Operacional: Windows 11 com WSL para automações.<br>
+                    - IDE: Visual Studio Code personalizado (Tema Marrom Obsidian / Gruvbox).<br>
+                    - Navegador: Brave / Chrome DevTools.`,
+            hobby: `Hobbies & Passatempos:<br>
+                    - Ouvir música enquanto relaxo, pratico esportes, estudo linhas de código, etc.<br>
+                    - Jogos de lógica e estratégia (rpg e puzzles).<br>
+                    - Leitura de livros.`
+        };
+
+        function printTerminalLine(promptText, outputText) {
+            const line = document.createElement('div');
+            line.className = "space-y-1.5 border-b border-brown-900/40 pb-2";
+            
+            line.innerHTML = `
+                <div class="flex items-center gap-1.5 text-brown-400">
+                    <span class="text-emerald-500 font-bold">guest@gabriel:~$</span>
+                    <span>${promptText}</span>
+                </div>
+                <div class="text-snow-dim pl-4 leading-relaxed">${outputText}</div>
+            `;
+            
+            terminalOutput.appendChild(line);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function executeTerminalCommand(cmd) {
+            const cleanCmd = cmd.trim().toLowerCase();
+            
+            if (cleanCmd === 'clear') {
+                clearTerminal();
+                return;
+            }
+
+            if (terminalDatabase[cleanCmd]) {
+                printTerminalLine(cleanCmd, terminalDatabase[cleanCmd]);
+            } else {
+                printTerminalLine(cleanCmd, `Comando não reconhecido: "${cleanCmd}". Digite <span class="text-snow font-bold">help</span> para lista completa.`);
+            }
+        }
+
+        function handleTerminalSubmit(e) {
+            e.preventDefault();
+            const val = terminalInput.value;
+            if (!val.trim()) return;
+
+            executeTerminalCommand(val);
+            terminalInput.value = '';
+        }
+
+        function clearTerminal() {
+            terminalOutput.innerHTML = `
+                <div class="text-brown-400">
+                    <p class="text-snow font-bold">Terminal Interativo limpo.</p>
+                    <p class="text-[11px] mt-1">Digite um comando abaixo ou use os atalhos rápidos para interagir.</p>
+                </div>
+            `;
+        }
+
+        // LÓGICA DO MURAL DE RECADOS (GUESTBOOK)
+        let guestMessages = JSON.parse(localStorage.getItem('gabriel_guestbook')) || [
+            { id: 1, name: "Yasmin meirelles", msg: "eu te amo, gab! parabéns", date: "10/07/2026" },
+            { id: 2, name: "Iory Miguel", msg: "boa gb, parabéns mn", date: "09/07/2026" }
+        ];
+
+        function renderGuestbook() {
+            const list = document.getElementById('guestbook-list');
+            const countLabel = document.getElementById('guest-count');
+            
+            list.innerHTML = '';
+            countLabel.textContent = `${guestMessages.length} mensagem(ns)`;
+
+            if (guestMessages.length === 0) {
+                list.innerHTML = `<p class="text-xs text-brown-400 text-center py-6">Mural vazio. Seja o primeiro a assinar!</p>`;
+                return;
+            }
+
+            guestMessages.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-brown-900/20 border border-brown-800/60 p-3.5 rounded-xl text-xs space-y-1 relative shadow-sm hover:border-brown-700/60 transition";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-snow flex items-center gap-1.5">
+                            <i data-lucide="user" class="w-3.5 h-3.5 text-brown-400"></i> ${item.name}
+                        </span>
+                        <span class="text-[10px] text-brown-400">${item.date}</span>
+                    </div>
+                    <p class="text-snow-dim leading-relaxed break-words">${item.msg}</p>
+                `;
+                list.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function addGuestMessage() {
+            const nameInput = document.getElementById('guest-name');
+            const msgInput = document.getElementById('guest-msg');
+
+            const name = nameInput.value.trim();
+            const msg = msgInput.value.trim();
+
+            if (!name || !msg) {
+                showNotification("Preencha o seu nome e a mensagem para postar!", "danger");
+                return;
+            }
+
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('pt-BR');
+
+            const newMessage = {
+                id: Date.now(),
+                name,
+                msg,
+                date: formattedDate
+            };
+
+            guestMessages.unshift(newMessage);
+            localStorage.setItem('gabriel_guestbook', JSON.stringify(guestMessages));
+            
+            renderGuestbook();
+            
+            // Limpa inputs
+            nameInput.value = '';
+            msgInput.value = '';
+            
+            showNotification("Mensagem postada com sucesso! Obrigado.", "success");
+        }
+
+        // LÓGICA DO FORMULÁRIO DE CONTATO
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const msg = document.getElementById('contact-msg').value;
+
+            // Simulação de envio com retorno amigável
+            showNotification(`Obrigado pelo contato, ${name}! Responderemos no e-mail: ${email}.`, "success");
+            
+            // Reseta formulário
+            e.target.reset();
+        }
+
+        // Inicialização do Sistema
+        window.onload = function() {
+            renderGuestbook();
+            lucide.createIcons();
+            
+            // Imprime mensagem inicial automática no terminal
+            setTimeout(() => {
+                executeTerminalCommand('help');
+            }, 500);
+        };
+    </script>
+</body>
+</html>
